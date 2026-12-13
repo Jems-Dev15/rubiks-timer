@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114"><title>CubeLab — Speedcubing Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-cube"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>CUBE<span class="muted">LAB</span></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-grid-2"></i>Dashboard</button>
+    <button class="nav-item" data-page="solver"><i class="fa-solid fa-cube"></i>Cube Solver</button>
+    <button class="nav-item" data-page="timer"><i class="fa-solid fa-stopwatch"></i>Speed Timer</button>
+    <button class="nav-item" data-page="history"><i class="fa-solid fa-clock-rotate-left"></i>Solve History</button>
+    <button class="nav-item" data-page="statistics"><i class="fa-solid fa-chart-line"></i>Statistics</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="side-label">PREFERENCES</div><button class="nav-item" data-page="settings"><i class="fa-solid fa-sliders"></i>Settings</button><div class="sidebar-note"><span class="status-dot"></span> All data stored locally</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn"><i class="fa-solid fa-bars"></i></button><div><div class="eyebrow">SPEEDCUBING WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="local-badge"><i class="fa-solid fa-shield-halved"></i> Private session</span><button class="icon-btn" id="themeQuick" title="Toggle theme"><i class="fa-regular fa-moon"></i></button></div></header>
+<section class="page active" id="page-dashboard">
+  <div class="welcome-row"><div><div class="eyebrow">YOUR TRAINING OVERVIEW</div><h2>Keep turning. <span class="accent">Keep improving.</span></h2><p class="subtle">Your progress, one solve at a time.</p></div><button class="primary-btn" data-goto="timer"><i class="fa-solid fa-play"></i> Start a solve</button></div>
+  <div class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Total solves</span><i class="fa-solid fa-hashtag"></i></div><strong id="dashTotal">0</strong><small>Recorded attempts</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Best single</span><i class="fa-solid fa-bolt"></i></div><strong id="dashBest">—</strong><small>Personal best</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Average of 5</span><i class="fa-solid fa-chart-simple"></i></div><strong id="dashAo5">—</strong><small>Rolling average</small></article>
+    <article class="stat-card"><div class="stat-top"><span>Average of 12</span><i class="fa-solid fa-chart-line"></i></div><strong id="dashAo12">—</strong><small>Rolling average</small></article>
+  </div>
+  <div class="content-grid">
+    <article class="panel chart-panel"><div class="panel-head"><div><h3>Performance</h3><p class="subtle">Your latest solve times</p></div><span class="mini-pill">RECENT</span></div><div class="chart-wrap"><canvas id="performanceChart"></canvas><div class="empty-chart" id="chartEmpty">Complete a few solves to see your progress.</div></div></article>
+    <article class="panel"><div class="panel-head"><div><h3>Personal records</h3><p class="subtle">Your current benchmarks</p></div><i class="fa-solid fa-trophy gold"></i></div><div class="record-list"><div><span>Best single</span><b id="recordBest">—</b></div><div><span>Best Ao5</span><b id="recordAo5">—</b></div><div><span>Best Ao12</span><b id="recordAo12">—</b></div><div><span>Latest solve</span><b id="recordLatest">—</b></div></div></article>
+  </div>
+  <article class="panel"><div class="panel-head"><div><h3>Recent solves</h3><p class="subtle">Your latest attempts</p></div><button class="text-btn" data-goto="history">View all <i class="fa-solid fa-arrow-right"></i></button></div><div class="table-scroll"><table><thead><tr><th>SOLVE</th><th>TIME</th><th>PENALTY</th><th>DATE</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">No solves yet. Start your first attempt.</td></tr></tbody></table></div></article>
+</section>
+<section class="page" id="page-timer">
+ <div class="timer-layout">
+  <article class="panel timer-panel"><div class="panel-head"><div><div class="eyebrow">3×3 · RANDOM STATE SCRAMBLE</div><h3>Speed timer</h3></div><span class="live-pill"><span></span> READY</span></div>
+   <div class="scramble-box"><div class="scramble-label">CURRENT SCRAMBLE <span id="scrambleCount">#1</span></div><div id="timerScramble" class="scramble-text">R U R' U' F2 D L2 U' B2 R2 D' F U2</div><div class="scramble-actions"><button class="small-btn" id="copyScramble"><i class="fa-regular fa-copy"></i> Copy</button><button class="small-btn" id="newScramble"><i class="fa-solid fa-shuffle"></i> New scramble</button></div></div>
+   <div class="timer-display" id="timerDisplay" role="button" tabindex="0" aria-label="Timer. Press space to start and stop.">0.00</div>
+   <div class="timer-hint" id="timerHint">Hold <kbd>SPACE</kbd> to ready · Release to start · Press to stop</div>
+   <div class="timer-controls"><button class="primary-btn" id="timerAction"><i class="fa-solid fa-play"></i> Start timer</button><button class="secondary-btn" id="resetTimer"><i class="fa-solid fa-rotate-left"></i> Reset</button></div>
+   <div class="last-result" id="lastResult">Your next solve will appear here.</div>
+  </article>
+  <aside class="panel timer-side"><h3>Session</h3><div class="session-stat"><span>Solves this session</span><b id="sessionCount">0</b></div><div class="session-stat"><span>Session best</span><b id="sessionBest">—</b></div><div class="session-stat"><span>Current Ao5</span><b id="sessionAo5">—</b></div><div class="divider"></div><p class="subtle small">Competition-style timing</p><ul class="feature-list"><li><i class="fa-solid fa-check"></i> High precision clock</li><li><i class="fa-solid fa-check"></i> +2 and DNF penalties</li><li><i class="fa-solid fa-check"></i> Automatic history saving</li></ul></aside>
+ </div>
+</section>
+<section class="page" id="page-history">
+ <div class="page-intro"><div><div class="eyebrow">YOUR ATTEMPTS</div><h2>Solve history</h2><p class="subtle">Review, manage, and export every solve.</p></div><div class="button-row"><button class="secondary-btn" id="exportCsv"><i class="fa-solid fa-file-csv"></i> Export CSV</button><button class="secondary-btn" id="exportJson"><i class="fa-solid fa-file-code"></i> Export JSON</button></div></div>
+ <article class="panel"><div class="filter-row"><input id="historySearch" class="field" placeholder="Search solve or scramble…"><input id="dateFilter" class="field" type="date"><select id="sortHistory" class="field"><option value="newest">Newest first</option><option value="fastest">Fastest first</option><option value="slowest">Slowest first</option></select><button class="danger-btn" id="clearHistory"><i class="fa-regular fa-trash-can"></i> Clear all</button></div>
+ <div class="table-scroll"><table><thead><tr><th>SOLVE</th><th>TIME</th><th>SCRAMBLE</th><th>PENALTY</th><th>DATE</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="6" class="empty">No recorded solves yet.</td></tr></tbody></table></div></article>
+</section>
+<section class="page" id="page-statistics">
+ <div class="page-intro"><div><div class="eyebrow">DATA-DRIVEN TRAINING</div><h2>Statistics</h2><p class="subtle">Understand your consistency and performance.</p></div></div>
+ <div class="stats-grid six"><article class="stat-card"><div class="stat-top"><span>Best single</span><i class="fa-solid fa-bolt"></i></div><strong id="statBest">—</strong></article><article class="stat-card"><div class="stat-top"><span>Worst single</span><i class="fa-solid fa-hourglass-end"></i></div><strong id="statWorst">—</strong></article><article class="stat-card"><div class="stat-top"><span>Current Ao5</span><i class="fa-solid fa-chart-simple"></i></div><strong id="statAo5">—</strong></article><article class="stat-card"><div class="stat-top"><span>Current Ao12</span><i class="fa-solid fa-chart-line"></i></div><strong id="statAo12">—</strong></article><article class="stat-card"><div class="stat-top"><span>Best Ao5</span><i class="fa-solid fa-medal"></i></div><strong id="statBestAo5">—</strong></article><article class="stat-card"><div class="stat-top"><span>Best Ao12</span><i class="fa-solid fa-award"></i></div><strong id="statBestAo12">—</strong></article></div>
+ <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Solve time trend</h3><p class="subtle">Recorded attempts</p></div></div><div class="chart-wrap tall"><canvas id="statsChart"></canvas><div class="empty-chart" id="statsEmpty">Your chart will appear after your first solve.</div></div></article><article class="panel"><div class="panel-head"><div><h3>Practice activity</h3><p class="subtle">Solves by day of week</p></div></div><div class="activity" id="activityChart"></div></article></div>
+</section>
+<section class="page" id="page-solver">
+ <div class="page-intro"><div><div class="eyebrow">3×3 CUBE TOOLS</div><h2>Cube solver</h2><p class="subtle">Configure a cube state, validate it, then calculate a solution.</p></div><button class="secondary-btn" id="solverReset"><i class="fa-solid fa-rotate-left"></i> Reset solved state</button></div>
+ <div class="solver-grid"><article class="panel"><div class="panel-head"><div><h3>Cube configuration</h3><p class="subtle">Select a sticker color, then tap a tile.</p></div><span class="mini-pill">54 STICKERS</span></div>
+ <div class="palette" id="palette"><button class="color-choice selected" data-color="W"><i class="swatch white"></i> White</button><button class="color-choice" data-color="Y"><i class="swatch yellow"></i> Yellow</button><button class="color-choice" data-color="G"><i class="swatch green"></i> Green</button><button class="color-choice" data-color="B"><i class="swatch blue"></i> Blue</button><button class="color-choice" data-color="R"><i class="swatch red"></i> Red</button><button class="color-choice" data-color="O"><i class="swatch orange"></i> Orange</button></div>
+ <div class="cube-net" id="cubeNet"></div><div class="solver-actions"><button class="secondary-btn" id="scrambleCube"><i class="fa-solid fa-shuffle"></i> Random scramble</button><button class="primary-btn" id="solveCube"><i class="fa-solid fa-wand-magic-sparkles"></i> Solve cube</button></div><div id="solverMessage" class="solver-message">Set up your cube or generate a scramble.</div></article>
+ <article class="panel solution-panel"><div class="panel-head"><div><h3>Solution steps</h3><p class="subtle">Calculated move sequence</p></div><span class="mini-pill" id="stepCount">0 MOVES</span></div><div class="solution-display" id="solutionDisplay"><i class="fa-solid fa-cube"></i><p>No solution calculated yet.</p></div><div class="step-controls"><button class="secondary-btn" id="prevStep" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button><span id="stepLabel">Step 0 / 0</span><button class="secondary-btn" id="nextStep" disabled>Next <i class="fa-solid fa-chevron-right"></i></button></div><button class="primary-btn full" id="autoSolve" disabled><i class="fa-solid fa-play"></i> Auto play solution</button></article></div>
+ <p class="footnote">Solver engine: Cube.js two-phase solver loaded from CDN. Internet access is required for the solver library; timer, history, and statistics work offline after the page assets are available.</p>
+</section>
+<section class="page" id="page-settings">
+ <div class="page-intro"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h2>Settings</h2><p class="subtle">Adjust the timer and interface to your preference.</p></div></div>
+ <article class="panel settings-panel"><div class="setting-row"><div><b>Appearance</b><p class="subtle">Choose your preferred color theme.</p></div><select class="field compact" id="themeSetting"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+ <div class="setting-row"><div><b>Inspection mode</b><p class="subtle">Enable a 15-second inspection countdown.</p></div><label class="switch"><input type="checkbox" id="inspectionSetting"><span></span></label></div>
+ <div class="setting-row"><div><b>Ready hold duration</b><p class="subtle">How long Space must be held before starting.</p></div><select class="field compact" id="holdSetting"><option value="300">0.3 seconds</option><option value="500">0.5 seconds</option><option value="700">0.7 seconds</option></select></div>
+ <div class="setting-row"><div><b>Timer sound effects</b><p class="subtle">Play a short sound when a solve starts or stops.</p></div><label class="switch"><input type="checkbox" id="soundSetting"><span></span></label></div>
+ <div class="setting-row"><div><b>Animation speed</b><p class="subtle">Controls cube solution playback speed.</p></div><select class="field compact" id="animationSetting"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select></div>
+ <div class="setting-row"><div><b>Decimal precision</b><p class="subtle">Digits shown after the decimal point.</p></div><select class="field compact" id="precisionSetting"><option value="2">2 digits</option><option value="3">3 digits</option></select></div>
+ <div class="setting-row"><div><b>Confirm before deleting</b><p class="subtle">Ask before removing history records.</p></div><label class="switch"><input type="checkbox" id="confirmSetting" checked><span></span></label></div><div class="settings-footer"><button class="primary-btn" id="saveSettings"><i class="fa-solid fa-check"></i> Save preferences</button><span id="settingsSaved" class="subtle"></span></div></article>
+</section>
+<footer class="footer">CUBELAB <span>·</span> Built for better solves <span>·</span> Your data stays on this device</footer>
+</main></div>
+<div class="modal-backdrop" id="solveModal"><div class="modal"><button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button><div class="eyebrow">SOLVE RECORDED</div><h2 id="modalTime">18.42</h2><p class="subtle" id="modalMeta">Solve #1 saved to your history.</p><div class="modal-actions"><button class="secondary-btn" id="penaltyOk">OK</button><button class="secondary-btn" id="penaltyPlus">+2</button><button class="danger-btn" id="penaltyDnf">DNF</button></div><button class="primary-btn full" id="continueSolve">Continue session</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cubejs@1.3.2/lib/cube.min.js"></script>
+<script src="js/storage.js"></script><script src="js/scramble.js"></script><script src="js/timer.js"></script><script src="js/history.js"></script><script src="js/statistics.js"></script><script src="js/cube.js"></script><script src="js/solver.js"></script><script src="js/app.js"></script>
+</body></html>
